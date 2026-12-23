@@ -91,6 +91,7 @@ function createBookCard(book) {
         <button type="button" data-action="status">Đổi trạng thái</button>
         <button type="button" data-action="edit">Sửa</button>
         <button type="button" data-action="delete">Xóa</button>
+                ${book.status === "reading" ? `<button type="button" data-action="add-pages">+10 trang</button>` : ""}
       </div>
     </article>`;
 }
@@ -267,6 +268,7 @@ grid.addEventListener("click", (event) => {
   else if (action === "status") cycleStatus(book);
   else if (action === "edit") startEdit(book);
   else if (action === "delete") deleteBook(book);
+  else if (action === "add-pages") addPages(book, 10);
 });
 
 /* ---------- BƯỚC 20 · Cập nhật và xóa phần tử trong mảng ---------- */
@@ -286,7 +288,13 @@ function deleteBook(book) {
   refresh();
   toast("Đã xóa 1 cuốn sách");
 }
-
+/* ---------- F2 · Cập nhật tiến độ đọc ---------- */
+function addPages(book, amount) {
+  book.pagesRead = Math.min(book.pages, book.pagesRead + amount);
+  if (book.pagesRead === book.pages) book.status = "done";
+  refresh();
+  toast(`“${book.title}”: ${book.pagesRead}/${book.pages} trang`);
+}
 /* ---------- BƯỚC 21 · Hộp thoại chi tiết với <dialog> ---------- */
 function openDetail(book) {
   dialogBody.innerHTML = `

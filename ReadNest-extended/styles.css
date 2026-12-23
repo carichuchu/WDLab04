@@ -176,3 +176,5 @@ body.dark .badge { background: #181512; }
 body.dark .progress { background: #443d33; }
 body.dark .toast { background: #000; }
 body.dark .state.error { background: #3a2222; }
+/* ----- F2: Nút +10 trang ----- */
+.card-actions [data-action="add-pages"] { grid-column: 1 / -1; }
