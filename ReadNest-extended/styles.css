@@ -151,3 +151,28 @@ output { color: var(--accent); font-weight: 700; }
   .form-grid { grid-template-columns: 1fr; }
   .section-head { flex-direction: column; }
 }
+/* ----- F1: Chế độ tối ----- */
+body.dark {
+  --bg: #181512;
+  --panel: #242019;
+  --ink: #f1ebe2;
+  --muted: #b3a797;
+  --line: #443d33;
+  --accent-soft: #4a2e20;
+  color-scheme: dark;
+}
+body.dark .chip:not(.active),
+body.dark .selects select,
+body.dark .book-card,
+body.dark .card-actions button,
+body.dark .field input,
+body.dark .field select,
+body.dark .field textarea,
+body.dark .explore-form input,
+body.dark .modal { background: #2e2921; color: var(--ink); }
+body.dark .search input { color: var(--ink); }
+body.dark code { background: #3a332a; }
+body.dark .badge { background: #181512; }
+body.dark .progress { background: #443d33; }
+body.dark .toast { background: #000; }
+body.dark .state.error { background: #3a2222; }

@@ -527,7 +527,22 @@ document.querySelector("#reset-data").addEventListener("click", () => {
   localStorage.removeItem(STORAGE_KEY);
   loadBooks();
 });
+/* ---------- F1 · Chế độ tối ---------- */
+const THEME_KEY = "readnest.theme";
+const themeBtn = document.querySelector("#theme-btn");
 
+function applyTheme(isDark) {
+  document.body.classList.toggle("dark", isDark);
+  themeBtn.textContent = isDark ? "☀️ Chế độ sáng" : "🌙 Chế độ tối";
+}
+
+themeBtn.addEventListener("click", () => {
+  const isDark = !document.body.classList.contains("dark");
+  applyTheme(isDark);
+  localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+});
+
+applyTheme(localStorage.getItem(THEME_KEY) === "dark");
 /* ---------- BƯỚC 14 · Khởi động ứng dụng ---------- */
 if (loadFromStorage()) {
   refresh();
