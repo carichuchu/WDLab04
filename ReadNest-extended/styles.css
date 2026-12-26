@@ -178,3 +178,11 @@ body.dark .toast { background: #000; }
 body.dark .state.error { background: #3a2222; }
 /* ----- F2: Nút +10 trang ----- */
 .card-actions [data-action="add-pages"] { grid-column: 1 / -1; }
+
+/* ----- F7: Nút hoàn tác trong toast ----- */
+.undo-btn { margin-left: 12px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+
+/* ----- F9: Biểu đồ thể loại ----- */
+.chart-row { display: grid; grid-template-columns: 90px 1fr 24px; gap: 10px; align-items: center; margin-top: 8px; font-size: 14px; }
+.chart-track { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.chart-bar { height: 100%; background: var(--accent); transition: width .3s; }

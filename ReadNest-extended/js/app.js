@@ -169,6 +169,7 @@ function refresh() {
   saveBooks();
   renderCategoryOptions();
   renderStats();
+  renderCategoryChart();
   renderBooks();
 }
 
@@ -281,13 +282,33 @@ function cycleStatus(book) {
   toast(`“${book.title}” → ${STATUS_LABELS[next]}`);
 }
 
+/* ---------- F7 · Hoàn tác xóa (trong 5 giây) ---------- */
 function deleteBook(book) {
   const ok = confirm(`Xóa “${book.title}” khỏi tủ sách?`);
   if (!ok) return;
-  books = books.filter((b) => b.id !== book.id);
+  const index = books.indexOf(book);        // nhớ vị trí cũ
+  books.splice(index, 1);
   refresh();
-  toast("Đã xóa 1 cuốn sách");
+  showUndo(book, index);
 }
+
+function showUndo(book, index) {
+  toast(`Đã xóa “${book.title}” `);
+  clearTimeout(toastTimer);                 // thay hẹn giờ 2,5s bằng 5s
+
+  const undoBtn = document.createElement("button");
+  undoBtn.type = "button";
+  undoBtn.className = "undo-btn";
+  undoBtn.textContent = "Hoàn tác";
+  undoBtn.addEventListener("click", () => {
+    books.splice(index, 0, book);           // chèn lại đúng chỗ
+    refresh();
+    toast("Đã khôi phục sách");
+  });
+  toastBox.append(undoBtn);
+  toastTimer = setTimeout(() => (toastBox.hidden = true), 5000);
+}
+
 /* ---------- F2 · Cập nhật tiến độ đọc ---------- */
 function addPages(book, amount) {
   book.pagesRead = Math.min(book.pages, book.pagesRead + amount);
@@ -551,6 +572,40 @@ themeBtn.addEventListener("click", () => {
 });
 
 applyTheme(localStorage.getItem(THEME_KEY) === "dark");
+/* ---------- F3 · Phím tắt ---------- */
+document.addEventListener("keydown", (event) => {
+  const isTyping = event.target.matches("input, textarea, select");
+
+  if (event.key === "/" && !isTyping) {
+    event.preventDefault();
+    searchInput.focus();
+  } else if (event.key === "Escape" && !dialog.open) {
+    searchInput.value = "";
+    filters.keyword = "";
+    renderBooks();
+    searchInput.blur();
+  }
+});
+
+/* ---------- F9 · Biểu đồ số sách theo thể loại ---------- */
+function renderCategoryChart() {
+  const chartBox = document.querySelector("#category-chart");
+  const counts = books.reduce((acc, book) => {
+    acc[book.category] = (acc[book.category] || 0) + 1;
+    return acc;
+  }, {});
+  const max = Math.max(1, ...Object.values(counts));
+
+  chartBox.innerHTML = Object.entries(counts)
+    .map(([name, count]) => `
+      <div class="chart-row">
+        <span>${escapeHTML(name)}</span>
+        <div class="chart-track"><div class="chart-bar" style="width:${(count / max) * 100}%"></div></div>
+        <strong>${count}</strong>
+      </div>`)
+    .join("");
+}
+
 /* ---------- BƯỚC 14 · Khởi động ứng dụng ---------- */
 if (loadFromStorage()) {
   refresh();
