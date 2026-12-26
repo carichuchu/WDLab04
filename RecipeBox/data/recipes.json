@@ -1,0 +1,201 @@
+[
+  {
+    "id": 1,
+    "name": "Phở bò",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 180,
+    "difficulty": "Khó",
+    "servings": 4,
+    "favorite": true,
+    "ingredients": [
+      "Bánh phở",
+      "Thịt bò",
+      "Xương bò",
+      "Hành",
+      "Gừng",
+      "Quế"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Cơm tấm sườn",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 60,
+    "difficulty": "Vừa",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "Gạo tấm",
+      "Sườn heo",
+      "Nước mắm",
+      "Đường",
+      "Tỏi"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Gỏi cuốn",
+    "category": "Món phụ",
+    "cuisine": "Việt Nam",
+    "time": 30,
+    "difficulty": "Dễ",
+    "servings": 4,
+    "favorite": true,
+    "ingredients": [
+      "Bánh tráng",
+      "Tôm",
+      "Thịt ba chỉ",
+      "Bún",
+      "Rau sống"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Canh chua cá",
+    "category": "Món chính",
+    "cuisine": "Việt Nam",
+    "time": 40,
+    "difficulty": "Vừa",
+    "servings": 4,
+    "favorite": false,
+    "ingredients": [
+      "Cá lóc",
+      "Me",
+      "Cà chua",
+      "Thơm",
+      "Đậu bắp",
+      "Giá"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Chè đậu xanh",
+    "category": "Tráng miệng",
+    "cuisine": "Việt Nam",
+    "time": 50,
+    "difficulty": "Dễ",
+    "servings": 6,
+    "favorite": false,
+    "ingredients": [
+      "Đậu xanh",
+      "Đường",
+      "Nước cốt dừa"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Cà phê sữa đá",
+    "category": "Đồ uống",
+    "cuisine": "Việt Nam",
+    "time": 10,
+    "difficulty": "Dễ",
+    "servings": 1,
+    "favorite": true,
+    "ingredients": [
+      "Cà phê",
+      "Sữa đặc",
+      "Đá"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Sushi cuộn",
+    "category": "Món chính",
+    "cuisine": "Châu Á",
+    "time": 90,
+    "difficulty": "Khó",
+    "servings": 3,
+    "favorite": false,
+    "ingredients": [
+      "Gạo Nhật",
+      "Rong biển",
+      "Cá hồi",
+      "Dưa leo",
+      "Giấm"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Kimchi",
+    "category": "Món phụ",
+    "cuisine": "Châu Á",
+    "time": 120,
+    "difficulty": "Vừa",
+    "servings": 8,
+    "favorite": false,
+    "ingredients": [
+      "Cải thảo",
+      "Ớt bột",
+      "Muối",
+      "Tỏi",
+      "Gừng"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Spaghetti Carbonara",
+    "category": "Món chính",
+    "cuisine": "Châu Âu",
+    "time": 25,
+    "difficulty": "Vừa",
+    "servings": 2,
+    "favorite": true,
+    "ingredients": [
+      "Mì Ý",
+      "Trứng",
+      "Phô mai",
+      "Thịt xông khói",
+      "Tiêu"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Bánh flan",
+    "category": "Tráng miệng",
+    "cuisine": "Châu Âu",
+    "time": 75,
+    "difficulty": "Vừa",
+    "servings": 6,
+    "favorite": false,
+    "ingredients": [
+      "Trứng",
+      "Sữa tươi",
+      "Sữa đặc",
+      "Đường"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Sinh tố bơ",
+    "category": "Đồ uống",
+    "cuisine": "Khác",
+    "time": 5,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "Bơ",
+      "Sữa đặc",
+      "Sữa tươi",
+      "Đá"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Salad trộn",
+    "category": "Món phụ",
+    "cuisine": "Châu Âu",
+    "time": 15,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "Xà lách",
+      "Cà chua bi",
+      "Dầu ô liu",
+      "Chanh"
+    ]
+  }
+]
